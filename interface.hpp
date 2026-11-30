@@ -11,3 +11,6 @@ struct InterfaceInfo {
     int index = 0;
 };
 bool get_interface_info(const std::string& name, InterfaceInfo& out);
+
+std::string ip_to_string(uint32_t ip_net_order);
+std::string mac_to_string(const std::array<uint8_t, 6>& mac);

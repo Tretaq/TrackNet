@@ -45,4 +45,16 @@ bool get_interface_info(const std::string& name, InterfaceInfo& out) {
 
 std::string ip_to_string(uint32_t ip_net_order) {
     in_addr addr{};
+    addr.s_addr = ip_net_order; // wraps into a struct inet_ntop expects | copies into a struct expected by POSIX networking funcs
+    char buf[INET_ADDRSTRLEN]{};//create a 16 byte array of characters and fill with null terminators
+    if (inet_ntop(AF_INET, &addr, buf, sizeof(buf)) == nullptr) { // convert bin to asci
+        return  {};
+    }
+    return std::string(buf);
+}
+
+std::string mac_to_string(const std::array<uint8_t,6>& mac) {
+    char buf[18]{};
+    std::snprintf(buf,sizeof(buf),"%02x:%02x:%02x:%02x:%02x:%02x",mac[0],mac[1],mac[2],mac[3],mac[4],mac[5]);
+    return std::string(buf);
 }
