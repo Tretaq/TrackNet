@@ -19,9 +19,13 @@ bool get_interface_info(const std::string& name, InterfaceInfo& out) {
         if (cur->ifa_addr == nullptr) {
             continue;
         }
+        if ( cur->ifa_netmask == nullptr) {
+            continue;
+        }
         if (name != cur->ifa_name) {
             continue;
         }
+
         if (cur->ifa_addr->sa_family == AF_INET) {
             auto* addr = reinterpret_cast<sockaddr_in*>(cur->ifa_addr);// converts generic sockaddr pointers to IPv4 specific pointers
             auto* mask = reinterpret_cast<sockaddr_in*>(cur->ifa_netmask);

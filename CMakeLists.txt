@@ -5,4 +5,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_compile_options(-Wall -Wextra)
 add_executable(TrackNet main.cpp
         interface.cpp
-        interface.hpp)
+        interface.hpp
+        subnet.cpp
+        subnet.hpp)
