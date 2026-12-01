@@ -19,9 +19,6 @@ bool get_interface_info(const std::string& name, InterfaceInfo& out) {
         if (cur->ifa_addr == nullptr) {
             continue;
         }
-        if ( cur->ifa_netmask == nullptr) {
-            continue;
-        }
         if (name != cur->ifa_name) {
             continue;
         }
@@ -41,6 +38,9 @@ bool get_interface_info(const std::string& name, InterfaceInfo& out) {
                 out.index = sll->sll_ifindex;// saves numeric interface
                 have_mac = true;
             }
+        }
+        if ( cur->ifa_netmask == nullptr) {
+            continue;
         }
     }
     freeifaddrs(list);

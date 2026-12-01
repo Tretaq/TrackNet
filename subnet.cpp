@@ -12,4 +12,15 @@ Subnet calculate_subnet(uint32_t ip_net_order, uint32_t netmask_net_order) {
 
 std::vector<uint32_t> list_hosts(const Subnet &subnet, uint32_t own_ip_net_order) {
     std::vector<uint32_t> hosts;
+    if (subnet.broadcast_host - subnet.network_host < 2) {
+        return hosts;
+    }
+    for (uint32_t addr = subnet.network_host + 1; addr < subnet.broadcast_host; ++ addr) {
+        const uint32_t addr_net_order = htonl(addr);
+        if (addr_net_order == own_ip_net_order) {
+            continue;
+        }
+        hosts.push_back(addr_net_order);
+    }
+    return hosts;
 }
