@@ -1,5 +1,27 @@
-//
-// Created by treta on 12/1/26.
-//
-
 #include "arp.hpp"
+#include <arpa/inet.h>
+#include <net/ethernet.h>
+#include <netpacket/packet.h>
+#include
+#include <cstring>
+#include <netinet/in.h>
+
+ArpFrame build_arp_request(const InterfaceInfo &iface, uint32_t target_ip_net_order) {
+    ArpFrame frame{};
+    std::memset(frame.eth.dst, 0xff, sizeof(frame.eth.dst));
+    std::memcpy(frame.eth.src, iface.mac.data(), sizeof(frame.eth.src));
+    frame.eth.ethertype = htons(ETH_P_ARP);
+    frame.arp.htype = htons(1);
+    frame.arp.ptype = htons(ETH_P_IP);
+    frame.arp.hlen = 6;
+    frame.arp.plen = 4;
+    frame.arp.oper = htons(1);
+    std::memcpy(frame.arp.sender_mac,iface.mac.data(), sizeof(frame.arp.sender_mac));
+    frame.arp.target_ip = target_ip_net_order;
+
+    return frame;
+}
+
+int open_arp_socket() {
+
+}
