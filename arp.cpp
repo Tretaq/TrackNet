@@ -23,5 +23,10 @@ ArpFrame build_arp_request(const InterfaceInfo &iface, uint32_t target_ip_net_or
 }
 
 int open_arp_socket() {
-
+    int fd = ::socket(AF_PACKET,SOCK_RAW, htons(ETH_P_ARP));
+    if (fd<0) {
+        std::perror("socket");
+        return -1;
+    }
+    return fd;
 }
