@@ -9,4 +9,6 @@ add_executable(TrackNet main.cpp
         subnet.cpp
         subnet.hpp
         arp.cpp
-        arp.hpp)
+        arp.hpp
+        capture.cpp
+        capture.hpp)
