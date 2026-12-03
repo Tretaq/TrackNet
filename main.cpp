@@ -1,6 +1,8 @@
 #include <iostream>
+#include <bits/this_thread_sleep.h>
 #include <netinet/in.h>
 
+#include "arp.hpp"
 #include "interface.hpp"
 #include "subnet.hpp"
 
@@ -33,5 +35,21 @@ int main(int argc, char* argv[]) {
     std::cout << "IP:        " << ip_to_string(info.ip) << "\n";
     std::cout << "Netmask:   " << ip_to_string(info.netmask) << "\n";
     std::cout << "MAC:       " << mac_to_string(info.mac) << "\n";
+
+    const int fd = open_arp_socket();
+    if (fd < 0) {
+        return 1;
+    }
+    std::size_t sent_count = 0;
+    std::size_t failed_count = 0;
+    for (uint32_t host_ip_net_order : hosts) {
+        if (send_arp_request(fd, info, host_ip_net_order )) {
+            ++sent_count;
+        } else {
+            ++failed_count;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    }
+    std::cout << "sent " << sent_count << " requests, " << failed_count << " failed\n";
     return 0;
 }

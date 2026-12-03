@@ -40,4 +40,8 @@ bool send_arp_request(int fd, const InterfaceInfo& iface, uint32_t target_ip_net
     dest.sll_family = AF_PACKET;
     dest.sll_ifindex = iface.index;
     dest.sll_halen = 6;
-}
+    std::fill_n(dest.sll_addr, 6, 0xff);
+    const ssize_t sent = sendto(fd,&frame,sizeof(frame),0,reinterpret_cast<const  sockaddr*>(&dest),sizeof(dest));
+    if (sent < 0){return false;}
+    return static_cast<size_t>(sent) == sizeof(frame);
+};
