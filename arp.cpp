@@ -1,4 +1,6 @@
 #include "arp.hpp"
+#include <algorithm>
+#include <cstdio>
 #include <arpa/inet.h>
 #include <net/ethernet.h>
 #include <netpacket/packet.h>
@@ -20,6 +22,7 @@ ArpFrame build_arp_request(const InterfaceInfo &iface, uint32_t target_ip_net_or
 
     frame.arp.oper = htons(1);
     std::memcpy(frame.arp.sender_mac,iface.mac.data(), sizeof(frame.arp.sender_mac));
+    frame.arp.sender_ip = iface.ip;
     frame.arp.target_ip = target_ip_net_order;
 
     return frame;
