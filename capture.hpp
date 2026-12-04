@@ -11,3 +11,4 @@ struct Device {
 };
 pcap_t* open_capture(const InterfaceInfo& iface);
 
+bool parse_arp_reply(const u_char* data, bpf_u_int32 caplen, Device& out);

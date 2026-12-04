@@ -1,6 +1,7 @@
 #pragma once
 #include <array>
 #include <cstdint>
+#include <pcap/bpf.h>
 
 #include "interface.hpp"
 
@@ -32,3 +33,4 @@ ArpFrame build_arp_request(const InterfaceInfo& iface, uint32_t target_ip_net_or
 
 int open_arp_socket();
 bool send_arp_request(int fd, const InterfaceInfo& iface, uint32_t target_ip_net_order);
+
