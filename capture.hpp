@@ -2,6 +2,7 @@
 #include <pcap/pcap.h>
 #include <array>
 #include <chrono>
+#include <vector>
 
 #include "interface.hpp"
 
@@ -12,3 +13,5 @@ struct Device {
 pcap_t* open_capture(const InterfaceInfo& iface);
 
 bool parse_arp_reply(const u_char* data, bpf_u_int32 caplen, Device& out);
+
+std::vector<Device> collect_replies(pcap_t* handle, std::chrono::milliseconds window);
