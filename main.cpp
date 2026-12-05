@@ -39,17 +39,26 @@ int main(int argc, char* argv[]) {
     std::cout << "Netmask:   " << ip_to_string(info.netmask) << "\n";
     std::cout << "MAC:       " << mac_to_string(info.mac) << "\n";
 
-    pcap* cap = open_capture(info);
+    pcap_t* cap = open_capture(info);
     if (cap == nullptr) {
         return 1;
     }
     const int fd = open_arp_socket();
     if (fd < 0) {
+        pcap_close(cap);
         return 1;
     }
+    size_t sent_ok = 0;
+    size_t sent_failed = 0;
     for (uint32_t target_ip : hosts) {
-        send_arp_request(fd,info,target_ip);
+        if (send_arp_request(fd,info,target_ip)) {
+            ++sent_ok;
+        } else {
+            ++sent_failed;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(2));
     }
+    std::cout << "sent " << sent_ok << " requests, " << sent_failed << " failed\n";
     const auto devices = collect_replies(cap,std::chrono::milliseconds(2000));
     for (const auto& dev : devices) {
         std::cout << ip_to_string(dev.ip) << " " << mac_to_string(dev.mac) << "\n";

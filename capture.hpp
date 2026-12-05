@@ -1,4 +1,5 @@
 #pragma once
+#include <sys/types.h>
 #include <pcap/pcap.h>
 #include <array>
 #include <chrono>

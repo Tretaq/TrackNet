@@ -24,6 +24,9 @@ bool get_interface_info(const std::string& name, InterfaceInfo& out) {
         }
 
         if (cur->ifa_addr->sa_family == AF_INET) {
+            if ( cur->ifa_netmask == nullptr) {
+                continue;
+            }
             auto* addr = reinterpret_cast<sockaddr_in*>(cur->ifa_addr);// converts generic sockaddr pointers to IPv4 specific pointers
             auto* mask = reinterpret_cast<sockaddr_in*>(cur->ifa_netmask);
             out.ip = addr->sin_addr.s_addr;
@@ -38,9 +41,6 @@ bool get_interface_info(const std::string& name, InterfaceInfo& out) {
                 out.index = sll->sll_ifindex;// saves numeric interface
                 have_mac = true;
             }
-        }
-        if ( cur->ifa_netmask == nullptr) {
-            continue;
         }
     }
     freeifaddrs(list);

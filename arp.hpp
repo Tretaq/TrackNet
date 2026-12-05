@@ -1,7 +1,5 @@
 #pragma once
-#include <array>
 #include <cstdint>
-#include <pcap/bpf.h>
 
 #include "interface.hpp"
 
