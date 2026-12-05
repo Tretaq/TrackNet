@@ -11,5 +11,7 @@ add_executable(TrackNet main.cpp
         arp.cpp
         arp.hpp
         capture.cpp
-        capture.hpp)
+        capture.hpp
+        vendor.cpp
+        vendor.hpp)
 target_link_libraries(TrackNet pcap)

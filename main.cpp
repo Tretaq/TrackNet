@@ -66,7 +66,5 @@ int main(int argc, char* argv[]) {
     std::cout << "found " << devices.size() << "devices\n";
     pcap_close(cap);
     close(fd);
-
-
     return 0;
 }
