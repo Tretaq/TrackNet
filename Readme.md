@@ -51,6 +51,9 @@ Please abide by the law and do anything stupid.
 - watch mode 
 - DISCORD BOT
 
+## Why did i make it? 
+couse i want to learn more about networking 
+
 ## Im sad 
 this project was supposed to have many more features but coudnt find the time on weekend :< 
 ## Licence 
