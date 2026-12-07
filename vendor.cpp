@@ -13,8 +13,22 @@ bool is_locally_administered(const std::array<uint8_t, 6>& mac){
 bool parse_oui_line(const std::string& line, uint32_t& key_out, std::string& vendor_out){
     constexpr std::string_view marker = "(hex)";
     const size_t pos = line.find(marker.data() , 0 , marker.size());
-
+    if (pos == std::string::npos) {
+        return false;
+    }
+    if (line.size() < 8) {
+        return false;
+    }
+    if (line[2] != '-' || line[5] != '-') {
+        return false;
+    }
     const std::string b0_str = line.substr(0,2);
+    const std::string b1_str = line.substr(3,2);
+    const std::string b2_str = line.substr(6,2);
+
+    auto is_hex_pair = [](const std::string&s) {
+        return s.size() == 2 && std::isxdigit(static_cast<unsigned char>(s[0])) && std::isxdigit(static_cast<unsigned char>(s[1]));
+    };
 
 }
 
